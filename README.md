@@ -14,9 +14,11 @@ Servidor que genera flujos de integración y despliegue continuos (CI/CD) para G
 
 ## De qué trata
 
-Un flujo de CI/CD en GitHub Actions se describe en un archivo YAML que hay que conocer y mantener. El trabajo se dirige a pequeñas y medianas empresas y automatiza la escritura de ese archivo. El usuario indica la herramienta de construcción, las ramas, los eventos y la nube de destino; Hephaestus devuelve el YAML junto con una explicación de cada sección.
+Las pequeñas y medianas empresas (PYME) que mantienen aplicaciones monolíticas adoptan poco la integración y el despliegue continuos. El documento del trabajo señala tres causas: falta de personal especializado, pruebas sin una configuración unificada y despliegue complejo en la nube.
 
-Esta descripción se basa en el título del trabajo y en el código del repositorio.
+El objetivo fue desarrollar una herramienta que automatizara ese proceso y mejorara la eficiencia y la calidad del desarrollo. El autor revisó informes y foros de desarrolladores para identificar las dificultades, escogió las herramientas y organizó el trabajo con Kanban. El alcance se limita a aplicaciones Java con Spring Boot y arquitectura modelo-vista-controlador.
+
+En Hephaestus el usuario indica la herramienta de construcción, las ramas, los eventos y la nube de destino. El servidor devuelve el archivo YAML de GitHub Actions junto con una explicación de cada sección.
 
 ## Cómo funciona
 
@@ -80,8 +82,22 @@ Los pasos salen del código y no se volvieron a probar.
 
 El cliente espera el servidor en `http://localhost:8080`, y la configuración de CORS solo admite el origen `http://localhost:5173`.
 
+## Resultados
+
+Las cifras son del documento del trabajo, en su versión de junio de 2025 (capítulos 4 y 5). En la prueba de usabilidad, diez desarrolladores de cinco PYME configuraron un flujo:
+
+- el 80 % terminó la configuración básica en menos de 30 minutos, y los otros dos tardaron cerca de 50;
+- el 70 % encontró la documentación suficientemente clara;
+- el 90 % calificó la herramienta como útil o muy útil.
+
+La compilación y las pruebas unitarias tardaron en promedio de 2 a 4 minutos. Con análisis estático, el tiempo subió a entre 5 y 7.
+
+El autor midió además cinco ejecuciones en un despliegue real en AWS. Cuatro terminaron bien y una falló por credenciales mal configuradas. El promedio fue de unos 6,2 minutos.
+
 ## Limitaciones
 
+- El documento describe un flujo con análisis estático en SonarQube y un despliegue en instancias EC2. La plantilla de este repositorio no incluye ninguno de los dos.
+- La herramienta cubre solo proyectos Java con Maven o Gradle. El documento deja para trabajos futuros otros lenguajes y las pruebas de seguridad.
 - Las credenciales de nube, los nombres de los servicios y las rutas de los paquetes salen en el YAML como valores de ejemplo que el usuario debe reemplazar.
 - El despliegue de tipo SDK, en las tres nubes, y el recurso web de AWS solo escriben un mensaje en la consola.
 - El flujo depende de acciones publicadas en la organización `CI-CD-assistant`, que no están en este repositorio.
