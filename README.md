@@ -11,6 +11,7 @@ Servidor que genera flujos de integración y despliegue continuos (CI/CD) para G
 | Año | 2025 |
 | Repositorios del trabajo | [C21-Hephaestus](https://github.com/cardel-trabajos-de-grado/C21-Hephaestus) (servidor), [C21-Hephaestus_client](https://github.com/cardel-trabajos-de-grado/C21-Hephaestus_client) (interfaz web) |
 | Repositorio original | [JuanFelipeJaramillo20/Hephaestus](https://github.com/JuanFelipeJaramillo20/Hephaestus) |
+| Versión en línea | https://cardel-trabajos-de-grado.github.io/C21-hephaestus-web/ |
 
 ## De qué trata
 
